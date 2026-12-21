@@ -3,158 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AGENCY TV</title>
-
+<meta name="theme-color" content="#e50914">
+<meta name="description" content="AGENCY TV — your world of entertainment. Discover movies, Hausa films, music and live TV.">
+<title>AGENCY TV | Your World of Entertainment</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#101010;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#e50914;
- padding:20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-.logo{font-size:25px;font-weight:bold}
-nav{
- display:flex;
- gap:20px;
- padding:18px;
- overflow:auto;
- background:#202020;
-}
-nav a{color:white;text-decoration:none;white-space:nowrap}
-.search{padding:15px}
-input{
- width:100%;
- padding:13px;
- border-radius:8px;
- border:none;
-}
-.hero{
- padding:45px 20px;
- background:linear-gradient(90deg,#570000,#111);
-}
-.hero h1{font-size:32px}
-button{
- background:#e50914;
- color:white;
- border:none;
- padding:12px 22px;
- border-radius:5px;
-}
-section{padding:15px}
-.movies{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.card{
- background:#252525;
- border-radius:8px;
- overflow:hidden;
-}
-.poster{
- height:130px;
- background:linear-gradient(135deg,#444,#111);
- display:flex;
- justify-content:center;
- align-items:center;
- font-size:40px;
-}
-.card h3{padding:0 10px}
-.card p{padding:0 10px;color:#aaa}
-footer{
- text-align:center;
- padding:25px;
- background:#202020;
- color:#aaa;
-}
+:root{--red:#e50914;--bg:#101010;--panel:#202020;--muted:#aaa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{background:var(--red);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0007}
+.logo{font-size:25px;font-weight:800;letter-spacing:.4px}
+nav{display:flex;gap:22px;padding:16px 20px;overflow-x:auto;background:#202020;white-space:nowrap;scrollbar-width:thin}
+nav a{color:#fff;text-decoration:none;font-weight:600}nav a:hover{color:#ff777d}
+.search{padding:18px 20px;max-width:900px;margin:auto}
+input{width:100%;padding:15px 17px;border-radius:10px;border:1px solid #ddd;font-size:16px}
+.hero{padding:65px 22px;background:linear-gradient(90deg,#5b0008dd,#111b),radial-gradient(circle at 80% 20%,#8e1a23,#111);min-height:340px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.hero h1{font-size:clamp(32px,7vw,50px);line-height:1.15;margin:0 0 14px;max-width:620px}.hero p{font-size:19px;color:#eee}
+button,.btn{background:var(--red);color:white;border:0;padding:13px 22px;border-radius:7px;font-weight:700;text-decoration:none;cursor:pointer;display:inline-block}
+button:hover,.btn:hover{background:#b90610}
+section{padding:25px 20px;max-width:1200px;margin:auto;scroll-margin-top:115px}
+section h2{font-size:27px;margin:0 0 18px}
+.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#222;border-radius:10px;overflow:hidden;border:1px solid #333;min-width:0}
+.poster{height:210px;background:#292929;position:relative;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{font-size:17px;margin:12px 12px 6px}.card p{margin:0 12px 14px;color:var(--muted);font-size:14px;line-height:1.4}
+.card .btn{margin:0 12px 14px;font-size:13px;padding:10px 14px}
+.info{background:#1d1d1d;border:1px solid #333;border-radius:10px;padding:18px;color:#ddd;line-height:1.6}
+.info a{color:#ff777d}.empty{color:#aaa;padding:10px 0}
+footer{text-align:center;padding:28px;background:#202020;color:#aaa;margin-top:25px}
+@media(min-width:700px){.movies{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:260px}.hero{padding-left:max(22px,calc((100% - 1150px)/2));}}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="logo">🔴 AGENCY TV</div>
-<div>☰</div>
-</header>
-
-<nav>
-<a href="#">Home</a>
-<a href="#movies">Movies</a>
-<a href="#hausa">Hausa Films</a>
-<a href="#music">Music</a>
-<a href="#live">Live TV</a>
-<a href="#news">News</a>
+<header><div class="logo">🔴 AGENCY TV</div><div aria-label="Entertainment">☰</div></header>
+<nav aria-label="Main navigation">
+<a href="#">Home</a><a href="#movies">Movies</a><a href="#hausa">Hausa Films</a><a href="#music">Music</a><a href="#live">Live TV</a><a href="#news">News</a>
 </nav>
-
-<div class="search">
-<input type="search" id="search"
-placeholder="Search movies and entertainment..."
-oninput="searchMovies()">
-</div>
-
-<div class="hero">
-<h1>WELCOME TO AGENCY TV</h1>
-<p>Your world of entertainment.</p>
-<button onclick="document.getElementById('movies').scrollIntoView()">Explore Now</button>
-</div>
-
-<section id="movies">
-<h2>🎬 Latest Movies</h2>
+<div class="search"><input type="search" id="search" placeholder="Search movies and entertainment..." aria-label="Search movies and entertainment" oninput="searchMovies()"></div>
+<div class="hero"><h1>WELCOME TO AGENCY TV</h1><p>Your world of entertainment.</p><a class="btn" href="#movies">Explore Now</a></div>
+<section id="movies"><h2>🎬 Latest Movies</h2>
 <div class="movies" id="movieList">
-
-<div class="card">
-<div class="poster">🎬</div>
-<h3>Coming Soon</h3>
-<p>Movies and entertainment</p>
-</div>
-
-<div class="card">
-<div class="poster">🎥</div>
-<h3>Hausa Movies</h3>
-<p>Discover Hausa films</p>
-</div>
-
-<div class="card">
-<div class="poster">🎵</div>
-<h3>Music</h3>
-<p>Music entertainment</p>
-</div>
-
-<div class="card">
-<div class="poster">📺</div>
-<h3>Live TV</h3>
-<p>Live entertainment</p>
-</div>
-
-</div>
+<article class="card" data-search="the shawshank redemption drama classic movie">
+<div class="poster"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg" alt="The Shawshank Redemption poster"></div><h3>The Shawshank Redemption</h3><p>Drama · Movie information</p><a class="btn" href="https://www.themoviedb.org/movie/278" target="_blank" rel="noopener">View details</a></article>
+<article class="card" data-search="the dark knight action batman movie">
+<div class="poster"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight poster"></div><h3>The Dark Knight</h3><p>Action · Movie information</p><a class="btn" href="https://www.themoviedb.org/movie/155" target="_blank" rel="noopener">View details</a></article>
+<article class="card" data-search="inception science fiction thriller movie">
+<div class="poster"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Inception poster"></div><h3>Inception</h3><p>Sci-fi · Movie information</p><a class="btn" href="https://www.themoviedb.org/movie/27205" target="_blank" rel="noopener">View details</a></article>
+<article class="card" data-search="interstellar science fiction adventure movie">
+<div class="poster"><img loading="lazy" src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6Msz3Bz0j.jpg" alt="Interstellar poster"></div><h3>Interstellar</h3><p>Sci-fi · Movie information</p><a class="btn" href="https://www.themoviedb.org/movie/157336" target="_blank" rel="noopener">View details</a></article>
+</div><p class="empty" id="noResults" hidden>No matching titles found. Try another search.</p>
 </section>
-
-<section id="hausa"><h2>🎭 Hausa Entertainment</h2></section>
-<section id="music"><h2>🎵 Music</h2></section>
-<section id="live"><h2>📺 Live Television</h2></section>
-<section id="news"><h2>📰 Latest News</h2></section>
-
-<footer>
-<p>AGENCY TV © 2026</p>
-<p>All Rights Reserved.</p>
-</footer>
-
+<section id="hausa"><h2>🎭 Hausa Films</h2><div class="info">Explore Hausa cinema and discover film information. Posters and viewing links can be added as verified titles and authorised sources are selected.</div></section>
+<section id="music"><h2>🎵 Music</h2><div class="info">Music section — artist features and authorised music listening links can be added here.</div></section>
+<section id="live"><h2>📺 Live TV</h2><div class="info">Live TV streams will appear here when verified, authorised stream links are provided. No inactive or unverified channel is presented as live.</div></section>
+<section id="news"><h2>📰 Entertainment News</h2><div class="info">Entertainment news section. Updates can be added with their source and publication date.</div></section>
+<footer><p>AGENCY TV © 2026</p><p>All Rights Reserved.</p></footer>
 <script>
 function searchMovies(){
- let q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.card').forEach(card=>{
- card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
- });
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const cards=[...document.querySelectorAll('#movieList .card')];
+ let count=0;
+ cards.forEach(card=>{const match=(card.innerText+' '+(card.dataset.search||'')).toLowerCase().includes(q);card.hidden=!match;if(match)count++;});
+ document.getElementById('noResults').hidden=count!==0;
 }
 </script>
-
 </body>
 </html>
